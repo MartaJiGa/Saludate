@@ -5,8 +5,10 @@
     <string name="app_name">Salúdate</string>
     <string name="ok">Aceptar</string>
     <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
     <string name="logout">Cerrar Sesión</string>
     <string name="firebase_error_log">Firebase Error</string>
+    <string name="error_user_not_authenticated">Usuario no autenticado</string>
 
     <!-- LOGIN & REGISTER -->
     <string name="user_login_view">Inicio de sesión</string>
@@ -29,6 +31,9 @@
 
     <!-- CALENDAR SECTION -->
     <string name="calendar">Calendario</string>
+    <string name="tap_calendar">Pulsa en el día para editar</string>
+    <string name="pick_image">Elegir imagen</string>
+    <string name="information_health_item_creation">Debes configurar algún elemento de seguimiento primero. Ve a la sección de configuración.</string>
 
     <!-- USER SECTION -->
     <string name="user">Usuario</string>
@@ -46,15 +51,40 @@
     <string name="error_saving_user_info">Error guardando la información de usuario</string>
     <string name="no_changes_saving_user_info">No hay cambios que guardar del usuario</string>
     <string name="error_retrieving_user_info">Error obteniendo la información de usuario</string>
-
-    <!-- SKIN CONDITIONS SECTION -->
-    <string name="skin_conditions">Condiciones cutáneas</string>
-    <string name="skin_conditions_abbreviated">Cond. cutáneas</string>
+    <string name="section_element_tracking">Seguimiento</string>
+    <string name="section_element_settings">Configurar</string>
+    <string name="element_add">Añadir</string>
+    <string name="element_edit">Editar</string>
+    <string name="element_delete">Borrar</string>
+    <string name="element_subsection_general">General</string>
+    <string name="element_subsection_notification">Notificación</string>
+    <string name="element_subsection_general_name">Nombre</string>
+    <string name="element_subsection_general_description">Descripción</string>
+    <string name="element_subsection_notification_sending">Permitir recordatorio</string>
+    <string name="element_subsection_notification_regularity">Periodicidad</string>
+    <string name="element_subsection_notification_unit_time">Unidad de tiempo</string>
+    <string name="datatype">Tipo de dato</string>
+    <string name="tracking_reminder">Recordatorio</string>
+    <string name="tracking_no_reminder">Sin recordatorio</string>
+    <string name="empty_tracking_list">Configura un elemento para que se visualice aquí</string>
+    <string name="no_changes_saving_element_info">No hay cambios que guardar del elemento</string>
+    <string name="save_success">Se ha guardado satisfactoriamente</string>
+    <string name="no_element_selected">No se ha seleccionado ningún elemento</string>
+    <string name="confirm_delete">Confirmar eliminación</string>
+    <string name="confirm_delete_message">¿Seguro que desea borrar este elemento?</string>
+    <string name="delete_success">Se ha borrado satisfactoriamente</string>
 
     <!-- DIALOG -->
     <string name="logout_question">¿Seguro que desea cerrar sesión?</string>
     <string name="answer_yes">Sí</string>
     <string name="answer_no">No</string>
+
+    <!-- HealthReminderWorker -->
+    <string name="notification_channel_id">saludate_channel</string>
+    <string name="notification_channel_name">Recordatorios Saludate</string>
+    <string name="notification_channel_description">Recordatorios de seguimiento de salud</string>
+    <string name="notification_title">Recordatorio Salúdate</string>
+    <string name="notification_body">No olvides registrar:</string>
 
     <!-- ARRAY -->
     <string-array name="sex_array">
@@ -62,6 +92,29 @@
         <item>Femenino</item>
         <item>Masculino</item>
         <item>Intersexual</item>
+    </string-array>
+
+    <string-array name="settings_array">
+        <item>Seguimiento</item>
+        <item>Configurar</item>
+    </string-array>
+
+    <string-array name="datatype_array">
+        <item>Texto</item>
+        <item>Número entero</item>
+        <item>Número decimal</item>
+        <item>Sí/No</item>
+        <item>Imagen</item>
+        <item>Fecha</item>
+    </string-array>
+
+    <string-array name="unit_of_time_array">
+        <item>Minutos</item>
+        <item>Horas</item>
+        <item>Días</item>
+        <item>Semanas</item>
+        <item>Meses</item>
+        <item>Años</item>
     </string-array>
 
 </resources>

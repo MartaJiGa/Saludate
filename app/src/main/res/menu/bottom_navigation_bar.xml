@@ -2,11 +2,6 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:id="@+id/nav_skin_conditions"
-        android:title="@string/skin_conditions_abbreviated"
-        android:icon="@drawable/skin_conditions" />
-
-    <item
         android:id="@+id/nav_calendar"
         android:title="@string/calendar"
         android:icon="@drawable/calendar" />

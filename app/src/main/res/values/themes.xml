@@ -12,7 +12,8 @@
         <item name="colorOnSecondary">@color/black</item>
         <!-- Status bar color. -->
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+        <!-- General. -->
+        <item name="colorSurface">@color/teal_light</item>
     </style>
 
     <style name="Theme.Saludate.Splash" parent="Theme.SplashScreen">

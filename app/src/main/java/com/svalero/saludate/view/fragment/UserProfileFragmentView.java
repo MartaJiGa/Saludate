@@ -2,7 +2,6 @@ package com.svalero.saludate.view.fragment;
 
 import android.app.DatePickerDialog;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,7 +14,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseUser;
 import com.svalero.saludate.R;
@@ -29,7 +28,6 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 
 public class UserProfileFragmentView extends Fragment implements UserProfileContract.View {
 
@@ -37,6 +35,7 @@ public class UserProfileFragmentView extends Fragment implements UserProfileCont
 
     private View view;
     private UserProfilePresenter presenter;
+    private MaterialToolbar toolbar;
     private TextInputEditText edtName;
     private TextInputEditText edtSurname;
     private TextInputEditText edtEmail;
@@ -144,12 +143,20 @@ public class UserProfileFragmentView extends Fragment implements UserProfileCont
     //region Methods
 
     private void initializeValues(){
+        initializeToolbar();
         initializeEditText();
         initializeSpinner();
         initializeButtonListeners();
 
         initializeTasks();
         errorList = new ArrayList<>();
+    }
+
+    private void initializeToolbar(){
+        toolbar = view.findViewById(R.id.user_profile_toolbar);
+        toolbar.setNavigationOnClickListener(v -> {
+            requireActivity().onBackPressed();
+        });
     }
 
     private void initializeEditText(){

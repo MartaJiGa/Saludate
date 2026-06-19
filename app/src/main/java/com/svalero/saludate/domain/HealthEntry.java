@@ -12,9 +12,10 @@ public class HealthEntry implements Serializable {
     private String stringValue;
     private Integer intValue;
     private Double decimalValue;
-    private String imageValue;
+    private String imageValue; // Firebase Storage URL
     private String dateValue;
     private Boolean booleanValue;
+    private String dateString;
 
     //endregion
 
@@ -98,6 +99,9 @@ public class HealthEntry implements Serializable {
         this.booleanValue = booleanValue;
     }
 
+    public String getDateString() { return dateString; }
+
+    public void setDateString(String dateString) { this.dateString = dateString; }
 
     //endregion
 }

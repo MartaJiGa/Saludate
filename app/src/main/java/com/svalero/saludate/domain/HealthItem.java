@@ -5,81 +5,66 @@ import java.io.Serializable;
 public class HealthItem implements Serializable {
 
     //region Properties
-
     private String id;
     private String name;
     private String description;
-    private String idDataType;
-    private boolean sendNotifications;
-    private int numberPeriodNotification;
-    private String timeUnitNotification;
+    private int dataTypeCode;
+    private boolean isReminderEnabled;
+    private int regularityNotification;
+    private int unitOfTimeNotificationCode;
+    private String idUser;
 
     //endregion
 
     //region Constructor
-
     public HealthItem() {}
+    //endregion
+
+    //region Override
+
+    @Override
+    public String toString() {
+        return name;
+    }
 
     //endregion
 
     //region Getters and Setters
 
-    public String getId() {
-        return id;
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public int getDataTypeCode() { return dataTypeCode; }
+    public void setDataTypeCode(int dataTypeCode) { this.dataTypeCode = dataTypeCode; }
+
+    public boolean isReminderEnabled() {
+        return isReminderEnabled;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setReminderEnabled(boolean reminderEnabled) {
+        isReminderEnabled = reminderEnabled;
     }
 
-    public String getName() {
-        return name;
+    public int getRegularityNotification() { return regularityNotification; }
+    public void setRegularityNotification(int regularityNotification) { this.regularityNotification = regularityNotification; }
+
+    public int getUnitOfTimeNotificationCode() { return unitOfTimeNotificationCode; }
+    public void setUnitOfTimeNotificationCode(int unitOfTimeNotificationCode) { this.unitOfTimeNotificationCode = unitOfTimeNotificationCode; }
+
+    public String getIdUser() {
+        return idUser;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setIdUser(String idUser) {
+        this.idUser = idUser;
     }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public String getIdDataType() {
-        return idDataType;
-    }
-
-    public void setIdDataType(String idDataType) {
-        this.idDataType = idDataType;
-    }
-
-    public boolean isSendNotifications() {
-        return sendNotifications;
-    }
-
-    public void setSendNotifications(boolean sendNotifications) {
-        this.sendNotifications = sendNotifications;
-    }
-
-    public int getNumberPeriodNotification() {
-        return numberPeriodNotification;
-    }
-
-    public void setNumberPeriodNotification(int numberPeriodNotification) {
-        this.numberPeriodNotification = numberPeriodNotification;
-    }
-
-    public String getTimeUnitNotification() {
-        return timeUnitNotification;
-    }
-
-    public void setTimeUnitNotification(String timeUnitNotification) {
-        this.timeUnitNotification = timeUnitNotification;
-    }
-
 
     //endregion
+
 }
