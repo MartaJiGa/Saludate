@@ -9,7 +9,6 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.svalero.saludate.R;
 import com.svalero.saludate.contract.UserProfileContract;
 import com.svalero.saludate.domain.UserData;
 import com.svalero.saludate.model.UserProfileModel;
@@ -43,18 +42,17 @@ public class UserProfilePresenter implements UserProfileContract.Presenter {
         model.updateUser(userData, new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
-                if (task.isSuccessful()) {
+                if (task.isSuccessful())
                     view.savedUserDataSuccess();
-                } else {
+                else
                     view.savedUserDataError(task.getException().getMessage());
-                }
             }
         });
     }
 
     @Override
     public void updateUserPassword(String currentPassword, String newPassword) {
-        model.updateUserPassword(currentPassword, newPassword, new OnCompleteListener<Void>() {
+        model.updateUserPassword(currentPassword, newPassword, context, new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
                 if (task.isSuccessful()) {

@@ -5,8 +5,10 @@
     <string name="app_name">Salúdate</string>
     <string name="ok">Accept</string>
     <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
     <string name="logout">Logout</string>
     <string name="firebase_error_log">Firebase Error</string>
+    <string name="error_user_not_authenticated">User not authenticated</string>
 
     <!-- LOGIN & REGISTER -->
     <string name="user_login_view">Login</string>
@@ -29,6 +31,9 @@
 
     <!-- CALENDAR SECTION -->
     <string name="calendar">Calendar</string>
+    <string name="tap_calendar">Tap a day to edit it</string>
+    <string name="pick_image">Pick image</string>
+    <string name="information_health_item_creation">Any health item must be created. Go to the settings section.</string>
 
     <!-- USER SECTION -->
     <string name="user">User</string>
@@ -46,15 +51,40 @@
     <string name="error_saving_user_info">User info saving error</string>
     <string name="error_retrieving_user_info">User info retrieving error</string>
     <string name="errors_while_saving">Errors while saving</string>
-
-    <!-- SKIN CONDITIONS SECTION -->
-    <string name="skin_conditions">Skin conditions</string>
-    <string name="skin_conditions_abbreviated">Skin conditions</string>
+    <string name="section_element_tracking">Tracking</string>
+    <string name="section_element_settings">Configure</string>
+    <string name="element_add">Add</string>
+    <string name="element_edit">Edit</string>
+    <string name="element_delete">Delete</string>
+    <string name="element_subsection_general">General</string>
+    <string name="element_subsection_notification">Notification</string>
+    <string name="element_subsection_general_name">Name</string>
+    <string name="element_subsection_general_description">Description</string>
+    <string name="element_subsection_notification_sending">Let sending</string>
+    <string name="element_subsection_notification_regularity">Regularity</string>
+    <string name="element_subsection_notification_unit_time">Unit of time</string>
+    <string name="datatype">Data Type</string>
+    <string name="tracking_reminder">Reminder</string>
+    <string name="tracking_no_reminder">No reminder</string>
+    <string name="empty_tracking_list">Set up an item to display here</string>
+    <string name="no_changes_saving_element_info">No changes to save element info</string>
+    <string name="save_success">Satisfactorily saved</string>
+    <string name="no_element_selected">No element selected</string>
+    <string name="confirm_delete">Confirm Deletion</string>
+    <string name="confirm_delete_message">Are you sure you want to delete this item?</string>
+    <string name="delete_success">Satisfactorily deleted</string>
 
     <!-- DIALOG -->
     <string name="logout_question">Are you sure you want to log out?</string>
     <string name="answer_yes">Yes</string>
     <string name="answer_no">No</string>
+
+    <!-- HealthReminderWorker -->
+    <string name="notification_channel_id">saludate_channel</string>
+    <string name="notification_channel_name">Saludate reminders</string>
+    <string name="notification_channel_description">Health tracking reminders</string>
+    <string name="notification_title">Salúdate reminder</string>
+    <string name="notification_body">Don\'t forget to log:</string>
 
     <!-- ARRAY -->
     <string-array name="sex_array">
@@ -62,6 +92,29 @@
         <item>Female</item>
         <item>Male</item>
         <item>Intersex</item>
+    </string-array>
+
+    <string-array name="settings_array">
+        <item>Tracking</item>
+        <item>Configure</item>
+    </string-array>
+
+    <string-array name="datatype_array">
+        <item>Text</item>
+        <item>Integer Number</item>
+        <item>Decimal Number</item>
+        <item>Yes/No</item>
+        <item>Image</item>
+        <item>Date</item>
+    </string-array>
+
+    <string-array name="unit_of_time_array">
+        <item>Minutes</item>
+        <item>Hours</item>
+        <item>Days</item>
+        <item>Weeks</item>
+        <item>Months</item>
+        <item>Years</item>
     </string-array>
 
 </resources>

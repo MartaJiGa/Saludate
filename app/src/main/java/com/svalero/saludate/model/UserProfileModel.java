@@ -1,5 +1,6 @@
 package com.svalero.saludate.model;
 
+import android.content.Context;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -17,6 +18,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
+import com.svalero.saludate.R;
 import com.svalero.saludate.contract.UserProfileContract;
 import com.svalero.saludate.domain.UserData;
 
@@ -67,12 +69,12 @@ public class UserProfileModel implements UserProfileContract.Model {
     }
 
     @Override
-    public void updateUserPassword(String currentPassword, String newPassword, OnCompleteListener<Void> callback) {
+    public void updateUserPassword(String currentPassword, String newPassword, Context context, OnCompleteListener<Void> callback) {
         FirebaseUser user = mAuth.getCurrentUser();
 
         if(user == null || user.getEmail() == null) {
             if(callback != null) {
-                callback.onComplete(Tasks.forException(new Exception("Usuario no autenticado")));
+                callback.onComplete(Tasks.forException(new IllegalStateException(context.getString(R.string.error_user_not_authenticated))));
             }
             return;
         }
