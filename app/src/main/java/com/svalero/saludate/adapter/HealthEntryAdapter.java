@@ -294,10 +294,19 @@ public class HealthEntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             if (entry.getImageValue() != null && !entry.getImageValue().isEmpty()) {
                 imgPreview.setVisibility(View.VISIBLE);
 
-                Uri imageUri = Uri.parse(entry.getImageValue());
-                Picasso.get()
-                        .load(imageUri)
-                        .into(imgPreview);
+                String imageStr = entry.getImageValue();
+
+                if (imageStr.startsWith("http")) {
+                    Picasso.get().load(Uri.parse(imageStr)).into(imgPreview);
+                } else {
+                    try {
+                        byte[] decodedString = android.util.Base64.decode(imageStr, android.util.Base64.DEFAULT);
+                        android.graphics.Bitmap decodedByte = android.graphics.BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+                        imgPreview.setImageBitmap(decodedByte);
+                    } catch (Exception e) {
+                        imgPreview.setVisibility(View.GONE);
+                    }
+                }
             } else {
                 imgPreview.setVisibility(View.GONE);
             }

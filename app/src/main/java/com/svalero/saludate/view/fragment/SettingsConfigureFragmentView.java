@@ -312,9 +312,9 @@ public class SettingsConfigureFragmentView extends Fragment implements SettingsC
     private void saveElementData(){
         String regularityText = String.valueOf(edtRegularity.getText()).trim();
 
-        if (regularityText.isEmpty() || Integer.parseInt(regularityText) < 15) {
-            edtRegularity.setText("15");
-            regularityText = "15";
+        if (regularityText.isEmpty() || Integer.parseInt(regularityText) < 1) {
+            edtRegularity.setText("1");
+            regularityText = "1";
         }
 
         int regularityNotification = Integer.parseInt(regularityText);
