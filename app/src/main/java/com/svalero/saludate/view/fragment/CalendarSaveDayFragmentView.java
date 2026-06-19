@@ -161,10 +161,10 @@ public class CalendarSaveDayFragmentView extends Fragment implements CalendarSav
                     Uri imageUri = result.getData().getData();
 
                     if (imageUri != null) {
-                        Uri localUri = copyImageToInternalStorage(imageUri);
+                        String base64Image = convertUriToBase64Compressed(imageUri);
 
-                        if (localUri != null) {
-                            entryList.get(pendingImagePosition).setImageValue(localUri.toString());
+                        if (base64Image != null) {
+                            entryList.get(pendingImagePosition).setImageValue(base64Image);
                             adapter.notifyItemChanged(pendingImagePosition);
                         }
                     }
@@ -172,21 +172,20 @@ public class CalendarSaveDayFragmentView extends Fragment implements CalendarSav
             }
     );
 
-    private Uri copyImageToInternalStorage(Uri srcUri) {
+    private String convertUriToBase64Compressed(Uri srcUri) {
         try {
-            java.io.File localFile = new java.io.File(requireContext().getFilesDir(), "health_img_" + System.currentTimeMillis() + ".jpg");
+            java.io.InputStream inputStream = requireContext().getContentResolver().openInputStream(srcUri);
+            android.graphics.Bitmap originalBitmap = android.graphics.BitmapFactory.decodeStream(inputStream);
+            if (inputStream != null) inputStream.close();
 
-            try (java.io.InputStream inputStream = requireContext().getContentResolver().openInputStream(srcUri);
-                 java.io.OutputStream outputStream = Files.newOutputStream(localFile.toPath())) {
+            android.graphics.Bitmap scaledBitmap = android.graphics.Bitmap.createScaledBitmap(originalBitmap, 500, 500, true);
 
-                byte[] buf = new byte[1024];
-                int len;
-                while ((len = inputStream.read(buf)) > 0) {
-                    outputStream.write(buf, 0, len);
-                }
-            }
-            return Uri.fromFile(localFile);
-        } catch (java.io.IOException e) {
+            java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+            scaledBitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 70, baos);
+            byte[] byteArray = baos.toByteArray();
+
+            return android.util.Base64.encodeToString(byteArray, android.util.Base64.DEFAULT);
+        } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
